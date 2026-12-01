@@ -66,6 +66,7 @@ async function postMetaEvent(config: MetaConfig, event: Record<string, unknown>,
     return {
       accepted: response.ok && result?.events_received === 1,
       status: response.status,
+      eventsReceived: Number.isSafeInteger(result?.events_received) ? Number(result.events_received) : undefined,
       code: Number.isSafeInteger(result?.error?.code) ? Number(result.error.code) : undefined,
     };
   } catch {
@@ -100,7 +101,17 @@ async function sendConversion(config: MetaConfig, delivery: MetaDelivery, send: 
   const event = conversionEvent(delivery);
   if (!event || Date.now() - delivery.occurredAt >= EVENT_LIMIT_MS || delivery.attempts > 4) return null;
 
-  const { accepted, status } = await postMetaEvent(config, event, send);
+  const { accepted, status, eventsReceived, code } = await postMetaEvent(config, event, send);
+  console.info("Meta CAPI", JSON.stringify({
+    eventName: delivery.eventName,
+    eventId: event.event_id,
+    attempt: delivery.attempts,
+    testMode: Boolean(config.testCode),
+    accepted,
+    httpStatus: status || null,
+    eventsReceived: eventsReceived ?? null,
+    errorCode: code ?? null,
+  }));
   if (accepted) return null;
   if (status >= 400 && status < 500 && status !== 429) {
     console.warn(`Meta recusou o evento ${delivery.eventName} (HTTP ${status}).`);
