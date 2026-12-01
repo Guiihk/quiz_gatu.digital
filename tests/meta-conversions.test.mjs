@@ -18,7 +18,7 @@ process.env.NODE_ENV = 'development';
 process.env.META_PIXEL_ID = '123456789';
 process.env.META_CONVERSIONS_ACCESS_TOKEN = 'test-token';
 
-test('envia Schedule somente para reservas autorizadas após a confirmação', async t => {
+test('envia agendamento somente para reservas autorizadas após a confirmação', async t => {
   const { deliverMetaConversions, metaConversionsConfig } = await import('../src/lib/meta-conversions.ts');
   delete process.env.META_TEST_EVENT_CODE;
   assert.equal(metaConversionsConfig(), null);
@@ -67,8 +67,8 @@ test('envia Schedule somente para reservas autorizadas após a confirmação', a
   const [{ event_time, ...event }] = body.data;
   assert.ok(event_time >= Math.floor(now / 1000) && event_time <= Math.floor(Date.now() / 1000));
   assert.deepEqual(event, {
-    event_name: 'Schedule',
-    event_id: 'schedule-confirmed',
+    event_name: 'agendamento',
+    event_id: 'agendamento-confirmed',
     action_source: 'website',
     event_source_url: 'https://gatu.digital/quiz',
     user_data: {

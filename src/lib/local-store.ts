@@ -485,7 +485,7 @@ export function writeMetaSettings(settings: MetaSettings, revision: number) {
 }
 
 const META_DELIVERY_TABLE = {
-  Schedule: "meta_schedule_deliveries",
+  agendamento: "meta_schedule_deliveries",
   InitiateCheckout: "meta_checkout_deliveries",
   Purchase: "meta_purchase_deliveries",
 } as const;
@@ -494,7 +494,7 @@ type MetaEventName = keyof typeof META_DELIVERY_TABLE;
 export function claimMetaEvents(eventName: MetaEventName, destination: string, now: number) {
   const connection = db();
   const table = META_DELIVERY_TABLE[eventName];
-  const occurrenceField = eventName === "Schedule" ? "" : ", occurred_at AS occurredAt";
+  const occurrenceField = eventName === "agendamento" ? "" : ", occurred_at AS occurredAt";
   const valueField = eventName === "Purchase" ? ", value_cents AS valueCents" : "";
   const claimed = connection.prepare(`
     UPDATE ${table} SET next_attempt_at = ?, attempts = attempts + 1

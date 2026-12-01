@@ -29,8 +29,8 @@ type MetaDelivery = ReturnType<typeof claimMetaEvents>[number];
 function conversionEvent({ eventName, id, occurredAt, valueCents, submission }: MetaDelivery) {
   const tracking = submission.metaTracking;
   if (!tracking) return null;
-  if (eventName === "Schedule" && (!tracking.clientUserAgent || !tracking.eventSourceUrl)) return null;
-  if (eventName !== "Schedule" && tracking.enabledAt === undefined && tracking.purchaseConsent !== true) return null;
+  if (eventName === "agendamento" && (!tracking.clientUserAgent || !tracking.eventSourceUrl)) return null;
+  if (eventName !== "agendamento" && tracking.enabledAt === undefined && tracking.purchaseConsent !== true) return null;
   if (eventName === "Purchase" && valueCents === undefined) return null;
   const email = submission.answers.email?.trim().toLowerCase();
   const phone = submission.answers.phone?.replace(/\D/g, "");
@@ -38,8 +38,8 @@ function conversionEvent({ eventName, id, occurredAt, valueCents, submission }: 
     event_name: eventName,
     event_time: Math.floor(occurredAt / 1000),
     event_id: `${eventName.toLowerCase()}-${id}`,
-    action_source: eventName === "Schedule" ? "website" : "other",
-    event_source_url: eventName === "Schedule" ? tracking.eventSourceUrl : undefined,
+    action_source: eventName === "agendamento" ? "website" : "other",
+    event_source_url: eventName === "agendamento" ? tracking.eventSourceUrl : undefined,
     custom_data: eventName === "Purchase" && valueCents !== undefined ? { value: valueCents / 100, currency: "BRL" } : undefined,
     user_data: {
       client_user_agent: tracking.clientUserAgent,
@@ -118,7 +118,7 @@ export async function deliverMetaConversions(send = fetch) {
 
   const now = Date.now();
   const deliveries = [
-    ...claimMetaEvents("Schedule", config.destination, now),
+    ...claimMetaEvents("agendamento", config.destination, now),
     ...claimMetaEvents("InitiateCheckout", config.destination, now),
     ...claimMetaEvents("Purchase", config.destination, now),
   ];
