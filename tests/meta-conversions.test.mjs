@@ -31,7 +31,7 @@ test('envia agendamento somente para reservas autorizadas após a confirmação'
   const now = Date.now();
   const response = { outcome: 'contact', answers: { email: 'Teste@EXAMPLE.test', phone: '(27) 99999-0000' }, extra: [] };
   const authorized = { ...response, metaTracking: { consentAt: now, fbp: 'fb.1.1795789342866.123',
-    fbc: 'fb.1.1795789342866.click', eventSourceUrl: 'https://gatu.digital/quiz', clientUserAgent: 'Test browser' } };
+    fbc: 'fb.1.1795789342866.click', eventSourceUrl: 'https://gatu.digital/quiz', clientUserAgent: 'Test browser', clientIpAddress: '2001:db8::1' } };
   const first = { start: now + 3_600_000, end: now + 7_200_000 };
   const next = { start: first.end, end: first.end + 3_600_000 };
   const unconfigured = { start: next.end, end: next.end + 3_600_000 };
@@ -73,6 +73,7 @@ test('envia agendamento somente para reservas autorizadas após a confirmação'
     event_source_url: 'https://gatu.digital/quiz',
     user_data: {
       client_user_agent: 'Test browser',
+      client_ip_address: '2001:db8::1',
       fbp: authorized.metaTracking.fbp,
       fbc: authorized.metaTracking.fbc,
       em: [hash('teste@example.test')],

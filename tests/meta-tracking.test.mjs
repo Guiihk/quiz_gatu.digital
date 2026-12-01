@@ -4,6 +4,15 @@ import { buildMetaTracking } from '../src/lib/meta-tracking.ts';
 
 const now = Date.parse('2026-11-27T15:00:00Z');
 
+test('aceita IPv4 e IPv6 e omite endereços inválidos ou ausentes', () => {
+  for (const ip of ['192.0.2.1', '2001:db8::1']) {
+    assert.equal(buildMetaTracking({ slug: 'quiz', clientIp: ip }, now).clientIpAddress, ip);
+  }
+  for (const ip of [undefined, '', 'unknown', '999.1.1.1']) {
+    assert.equal(buildMetaTracking({ slug: 'quiz', clientIp: ip }, now).clientIpAddress, undefined);
+  }
+});
+
 test('o clique atual substitui um fbc antigo e usa a hora de chegada ao quiz', () => {
   const tracking = buildMetaTracking({
     slug: 'diagnostico', fbp: 'fb.1.1795780790000.123456', fbc: 'fb.1.1795780790000.oldClick',

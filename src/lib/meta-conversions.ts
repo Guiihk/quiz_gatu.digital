@@ -43,6 +43,7 @@ function conversionEvent({ eventName, id, occurredAt, valueCents, submission }: 
     custom_data: eventName === "Purchase" && valueCents !== undefined ? { value: valueCents / 100, currency: "BRL" } : undefined,
     user_data: {
       client_user_agent: tracking.clientUserAgent,
+      client_ip_address: eventName === "agendamento" ? tracking.clientIpAddress : undefined,
       fbp: tracking.fbp,
       fbc: tracking.fbc,
       em: email ? [sha256(email)] : undefined,

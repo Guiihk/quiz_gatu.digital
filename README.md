@@ -10,6 +10,7 @@ O repositório contém o código, o `Dockerfile`, a configuração do Compose e 
 
 1. Na VPS Linux com Docker e Compose, clone o repositório e execute `cp .env.example .env.vps`. Preencha apenas na VPS as credenciais das integrações que for usar. O `.env.vps` fica fora do Git e da imagem. Se usar Google Agenda, configure `GOOGLE_CALENDAR_REDIRECT_URI` com o domínio final, por exemplo `https://agendador.seudominio.com/api/google-agenda/callback`, e cadastre o mesmo endereço no Google Cloud.
 2. Configure o HTTPS do domínio no seu proxy reverso e encaminhe para `http://127.0.0.1:3020` na VPS. Preserve o `Host` original e encaminhe `X-Forwarded-Proto` e `X-Forwarded-Host`. O cookie administrativo de produção usa HTTPS. Se seu painel de hospedagem já fornece um proxy dentro da rede de contêineres, use o `Dockerfile`, a porta interna `3020` e um volume persistente gravável pelo usuário do contêiner em `/app/data`.
+   Para enviar o IP do visitante no evento Meta de agendamento, configure o proxy para sobrescrever `X-Real-IP` com o endereço do cliente. Se usar apenas `X-Forwarded-For`, remova `X-Real-IP` recebido do visitante e encaminhe o IP verificado como último endereço da lista.
 3. Inicie o aplicativo e, para um banco novo, crie o administrador pelo terminal. A senha é solicitada sem aparecer na tela.
 
 ```sh

@@ -372,6 +372,7 @@ export async function submitQuizResponse(slug: string, revision: number, id: str
       const bookingResponse: QuizSubmission = { ...submission, metaTracking: buildMetaTracking({
         fbp: jar.get("_fbp")?.value, fbc: jar.get("_fbc")?.value,
         enabledByDefault: true,
+        clientIp: request.get("x-real-ip") ?? request.get("x-forwarded-for")?.split(",").pop(),
         fbclid: tracking?.fbclid, clickSeenAt: tracking?.seenAt,
         userAgent: request.get("user-agent"), origin: request.get("origin"), slug,
       }, Date.now()) };
